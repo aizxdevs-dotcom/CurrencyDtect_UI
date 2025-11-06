@@ -1,0 +1,169 @@
+:root{
+  --bg: #f5f7fb;
+  --card: #ffffff;
+  --accent: #2563eb;
+  --muted: #6b7280;
+}
+:root{
+  --bg: #f5f7fb;
+  --card: rgba(255,255,255,0.9);
+  --accent: #2563eb;
+  --accent-2: #7c3aed;
+  --muted: #6b7280;
+  --glass: rgba(255,255,255,0.7);
+}
+
+body{
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial;
+  margin:0;
+  min-height:100vh;
+  /* use the yraba image placed in /public. */
+  background-image: linear-gradient(rgba(10,11,13,0.15), rgba(10,11,13,0.15)), url('/yraba.png');
+  background-size: cover;
+  background-position: center center;
+  color: #0f172a;
+}
+
+.app{
+  max-width:1100px;
+  margin:32px auto;
+  padding:18px;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:22px;
+}
+
+header h1{font-size:1.4rem;margin:0;color:white;text-shadow:0 2px 12px rgba(2,6,23,0.45)}
+
+nav a{margin-left:12px;color:var(--card);text-decoration:none}
+
+.container{
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(2,6,23,0.18);
+}
+
+/* Container sizing for responsive layouts */
+.container{
+  width:100%;
+  box-sizing:border-box;
+}
+
+.container h2{
+  text-align:center;
+  margin:0 0 12px 0;
+  font-size:1.5rem;
+  color: #07142a;
+}
+
+.uploader{display:flex;flex-direction:column;gap:12px}
+.uploader input[type='file']{width:100%}
+.preview{width:100%;max-width:420px;max-height:320px;border-radius:8px;object-fit:contain}
+.file-dropzone{
+  border: 2px dashed rgba(7,20,42,0.12);
+  background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.5));
+  padding:18px;
+  border-radius:12px;
+  cursor:pointer;
+  transition: border-color .12s ease, box-shadow .12s ease, transform .12s ease;
+  display:flex;align-items:center;
+}
+.file-dropzone:hover{ transform: translateY(-2px); }
+.file-dropzone.active{ border-color: rgba(37,99,235,0.6); box-shadow: 0 8px 30px rgba(37,99,235,0.08); }
+.file-dropzone svg{ color:var(--accent); }
+
+/* upload progress */
+.upload-progress{background:rgba(15,23,42,0.05);height:10px;border-radius:8px;overflow:hidden}
+.upload-progress-bar{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width .18s ease}
+.predictions{margin-top:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.prediction{padding:12px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-bottom:10px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(255,255,255,0.4));display:flex;flex-direction:column;justify-content:space-between}
+.muted{color:var(--muted)}
+
+/* Button styles */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:10px;
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+  transition:transform .12s ease, box-shadow .12s ease, opacity .12s ease;
+}
+
+.btn:active{transform:translateY(1px)}
+
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  color:white;
+  box-shadow:0 6px 18px rgba(37,99,235,0.18), 0 0 30px rgba(124,58,237,0.06);
+}
+
+.btn.ghost{
+  background:transparent;
+  color:var(--accent);
+  border:1px solid rgba(255,255,255,0.18);
+}
+
+/* Glowing effect */
+.glow{
+  position:relative;
+}
+.glow::after{
+  content:'';
+  position:absolute;
+  inset:-6px;
+  z-index:-1;
+  border-radius:12px;
+  filter:blur(18px);
+  opacity:0.7;
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  transition:opacity .12s ease, transform .12s ease;
+}
+.btn.primary:hover .glow::after{opacity:1;transform:scale(1.02)}
+
+/* Responsive layout */
+@media (max-width:880px){
+  .app{padding:12px;margin:18px}
+  .preview{max-width:100%;height:auto}
+  header{flex-direction:column;align-items:flex-start;gap:12px}
+}
+
+@media (max-width:640px){
+  .container{padding:14px}
+  .container h2{font-size:1.25rem}
+  .predictions{grid-template-columns:1fr}
+  .preview{max-height:220px}
+}
+
+/* Animation for prediction cards */
+.prediction{
+  opacity:0;
+  transform: translateY(8px) scale(.995);
+  transition: opacity .36s ease, transform .36s cubic-bezier(.2,.9,.2,1);
+}
+.prediction.enter{
+  opacity:1;
+  transform: translateY(0) scale(1);
+}
+
+/* optional slight pop for the first few */
+@keyframes popIn {
+  0% {opacity: 0; transform: translateY(14px) scale(.98)}
+  60% {opacity: 1; transform: translateY(-6px) scale(1.02)}
+  100% {opacity: 1; transform: translateY(0) scale(1)}
+}
+.prediction.enter:nth-child(-n+3){
+  animation: popIn .42s cubic-bezier(.2,.9,.2,1) both;
+}
+
+@media (max-width:480px){
+  .btn{padding:10px 12px;font-size:0.95rem}
+  header h1{font-size:1.15rem}
+}
